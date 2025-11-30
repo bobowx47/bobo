@@ -1,0 +1,461 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #2a2f4a 100%);
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    animation: backgroundShift 20s ease infinite;
+}
+
+/* 背景动画 */
+@keyframes backgroundShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 游戏容器 */
+.game-container {
+    background: rgba(26, 31, 58, 0.9);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 
+        0 0 30px rgba(0, 255, 255, 0.4),
+        inset 0 0 20px rgba(0, 255, 255, 0.1);
+    text-align: center;
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    animation: containerGlow 3s ease-in-out infinite alternate;
+}
+
+/* 容器发光动画 */
+@keyframes containerGlow {
+    from { box-shadow: 
+        0 0 30px rgba(0, 255, 255, 0.4),
+        inset 0 0 20px rgba(0, 255, 255, 0.1); }
+    to { box-shadow: 
+        0 0 40px rgba(0, 255, 255, 0.6),
+        inset 0 0 30px rgba(0, 255, 255, 0.2); }
+}
+
+/* 游戏标题动画 */
+h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #00ffff, #00ccff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    animation: titlePulse 2s ease-in-out infinite alternate;
+}
+
+/* 标题脉冲动画 */
+@keyframes titlePulse {
+    from { text-shadow: 0 0 20px rgba(0, 255, 255, 0.5); }
+    to { text-shadow: 0 0 30px rgba(0, 255, 255, 0.8); }
+}
+
+/* 游戏头部信息 */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    background: linear-gradient(135deg, rgba(42, 47, 74, 0.8), rgba(52, 57, 84, 0.8));
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+}
+
+.score, .lives, .level {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 15px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: infoGlow 2s ease-in-out infinite alternate;
+}
+
+/* 信息栏发光动画 */
+@keyframes infoGlow {
+    from { box-shadow: 0 0 5px rgba(255, 255, 255, 0.2); }
+    to { box-shadow: 0 0 10px rgba(255, 255, 255, 0.4); }
+}
+
+.score span {
+    color: #00ff00;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+    animation: scoreGlow 1.5s ease-in-out infinite alternate;
+}
+
+/* 分数发光动画 */
+@keyframes scoreGlow {
+    from { text-shadow: 0 0 10px rgba(0, 255, 0, 0.8); }
+    to { text-shadow: 0 0 20px rgba(0, 255, 0, 1); }
+}
+
+.lives span {
+    color: #ff0000;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+    animation: livesGlow 1.5s ease-in-out infinite alternate;
+}
+
+/* 生命值发光动画 */
+@keyframes livesGlow {
+    from { text-shadow: 0 0 10px rgba(255, 0, 0, 0.8); }
+    to { text-shadow: 0 0 20px rgba(255, 0, 0, 1); }
+}
+
+.level span {
+    color: #00ffff;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+    animation: levelGlow 1.5s ease-in-out infinite alternate;
+}
+
+/* 关卡发光动画 */
+@keyframes levelGlow {
+    from { text-shadow: 0 0 10px rgba(0, 255, 255, 0.8); }
+    to { text-shadow: 0 0 20px rgba(0, 255, 255, 1); }
+}
+
+/* 游戏画布 */
+#gameCanvas {
+    border: 2px solid rgba(0, 255, 255, 0.5);
+    border-radius: 10px;
+    background-color: #000000;
+    box-shadow: 
+        0 0 25px rgba(0, 255, 255, 0.6),
+        inset 0 0 15px rgba(0, 255, 255, 0.1);
+    animation: canvasGlow 2s ease-in-out infinite alternate;
+}
+
+/* 画布发光动画 */
+@keyframes canvasGlow {
+    from { box-shadow: 
+        0 0 25px rgba(0, 255, 255, 0.6),
+        inset 0 0 15px rgba(0, 255, 255, 0.1); }
+    to { box-shadow: 
+        0 0 35px rgba(0, 255, 255, 0.8),
+        inset 0 0 25px rgba(0, 255, 255, 0.2); }
+}
+
+/* 游戏控制按钮 */
+.game-controls {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+button {
+    background: linear-gradient(45deg, #00ffff, #00ccff);
+    color: #000000;
+    border: none;
+    padding: 12px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 0 15px rgba(0, 255, 255, 0.6),
+        inset 0 0 10px rgba(255, 255, 255, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s;
+}
+
+button:hover:not(:disabled)::before {
+    left: 100%;
+}
+
+button:hover:not(:disabled) {
+    background: linear-gradient(45deg, #00ccff, #00aaff);
+    transform: scale(1.08);
+    box-shadow: 
+        0 0 25px rgba(0, 255, 255, 0.8),
+        inset 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.98);
+    box-shadow: 
+        0 0 10px rgba(0, 255, 255, 0.5),
+        inset 0 0 5px rgba(255, 255, 255, 0.1);
+}
+
+button:disabled {
+    background: linear-gradient(45deg, #555555, #777777);
+    color: #999999;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+button:disabled::before {
+    display: none;
+}
+
+/* 游戏信息 */
+.game-info {
+    margin-top: 25px;
+    background: linear-gradient(135deg, rgba(42, 47, 74, 0.8), rgba(52, 57, 84, 0.8));
+    padding: 20px;
+    border-radius: 10px;
+    text-align: left;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+    animation: infoPanelGlow 3s ease-in-out infinite alternate;
+}
+
+/* 信息面板发光动画 */
+@keyframes infoPanelGlow {
+    from { box-shadow: 0 0 15px rgba(0, 255, 255, 0.2); }
+    to { box-shadow: 0 0 25px rgba(0, 255, 255, 0.4); }
+}
+
+.game-info h3 {
+    color: #00ffff;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 22px;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.game-info p {
+    margin: 10px 0;
+    line-height: 1.6;
+    font-size: 16px;
+    color: #cccccc;
+    padding-left: 20px;
+    position: relative;
+}
+
+.game-info p::before {
+    content: '▶';
+    color: #00ffff;
+    position: absolute;
+    left: 0;
+    top: 0;
+    animation: arrowPulse 1.5s ease-in-out infinite alternate;
+}
+
+/* 箭头脉冲动画 */
+@keyframes arrowPulse {
+    from { opacity: 0.5; transform: translateX(0); }
+    to { opacity: 1; transform: translateX(5px); }
+}
+
+/* 游戏结束界面 */
+.game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(26, 31, 58, 0.95));
+    padding: 40px;
+    border-radius: 20px;
+    border: 2px solid rgba(255, 0, 0, 0.5);
+    box-shadow: 
+        0 0 40px rgba(255, 0, 0, 0.8),
+        inset 0 0 30px rgba(255, 0, 0, 0.2);
+    text-align: center;
+    z-index: 1000;
+    animation: gameOverGlow 2s ease-in-out infinite alternate;
+    backdrop-filter: blur(15px);
+}
+
+/* 游戏结束发光动画 */
+@keyframes gameOverGlow {
+    from { box-shadow: 
+        0 0 40px rgba(255, 0, 0, 0.8),
+        inset 0 0 30px rgba(255, 0, 0, 0.2); }
+    to { box-shadow: 
+        0 0 50px rgba(255, 0, 0, 1),
+        inset 0 0 40px rgba(255, 0, 0, 0.3); }
+}
+
+.game-over h2 {
+    color: #ff0000;
+    margin-bottom: 25px;
+    font-size: 48px;
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+    animation: gameOverPulse 1.5s ease-in-out infinite alternate;
+}
+
+/* 游戏结束脉冲动画 */
+@keyframes gameOverPulse {
+    from { text-shadow: 0 0 20px rgba(255, 0, 0, 0.8); }
+    to { text-shadow: 0 0 30px rgba(255, 0, 0, 1); }
+}
+
+.game-over p {
+    margin: 20px 0;
+    font-size: 28px;
+    color: #cccccc;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.game-over #finalScore {
+    color: #00ff00;
+    font-weight: bold;
+    text-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+    animation: finalScoreGlow 1.5s ease-in-out infinite alternate;
+}
+
+/* 最终分数发光动画 */
+@keyframes finalScoreGlow {
+    from { text-shadow: 0 0 20px rgba(0, 255, 0, 0.8); }
+    to { text-shadow: 0 0 30px rgba(0, 255, 0, 1); }
+}
+
+.game-over button {
+    margin-top: 25px;
+    background: linear-gradient(45deg, #00ff00, #00cc00);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+    padding: 15px 30px;
+    font-size: 20px;
+    border-radius: 30px;
+}
+
+.game-over button:hover {
+    background: linear-gradient(45deg, #00cc00, #00aa00);
+    box-shadow: 0 0 30px rgba(0, 255, 0, 1);
+    transform: scale(1.1);
+}
+
+/* 隐藏类 */
+.hidden {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.game-over:not(.hidden) {
+    animation: gameOverFadeIn 0.5s ease-out forwards;
+}
+
+/* 游戏结束淡入动画 */
+@keyframes gameOverFadeIn {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* 响应式设计 */
+@media (max-width: 1000px) {
+    .game-container {
+        padding: 20px;
+        margin: 10px;
+        width: 95%;
+        max-width: 850px;
+    }
+    
+    h1 {
+        font-size: 30px;
+    }
+    
+    #gameCanvas {
+        width: 100%;
+        max-width: 700px;
+        height: auto;
+    }
+    
+    .game-header {
+        flex-direction: column;
+        gap: 10px;
+        font-size: 18px;
+    }
+    
+    .score, .lives, .level {
+        justify-content: center;
+    }
+    
+    .game-controls {
+        gap: 10px;
+    }
+    
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+    
+    .game-over h2 {
+        font-size: 36px;
+    }
+    
+    .game-over p {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .game-container {
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 24px;
+    }
+    
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+    }
+    
+    .game-header {
+        font-size: 16px;
+        padding: 10px;
+    }
+    
+    .game-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    button {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .game-over {
+        padding: 30px 20px;
+        width: 90%;
+        max-width: 400px;
+    }
+    
+    .game-over h2 {
+        font-size: 28px;
+    }
+    
+    .game-over p {
+        font-size: 20px;
+    }
+}

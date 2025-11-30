@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雷霆飞机</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <div class="score">分数: <span id="score">0</span></div>
+            <div class="lives">生命: <span id="lives">3</span></div>
+            <div class="level">关卡: <span id="level">1</span></div>
+        </div>
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div class="game-controls">
+            <button id="startBtn">开始游戏</button>
+            <button id="pauseBtn" disabled>暂停</button>
+            <button id="restartBtn" disabled>重新开始</button>
+        </div>
+        <div class="game-info">
+            <h3>游戏说明</h3>
+            <p>使用方向键或WASD控制飞机移动，空格键发射子弹</p>
+            <p>击中敌人获得分数，被敌人击中则失去生命</p>
+            <p>生命耗尽则游戏结束</p>
+        </div>
+        <div id="gameOver" class="game-over hidden">
+            <h2>游戏结束</h2>
+            <p>最终分数: <span id="finalScore">0</span></p>
+            <button id="playAgainBtn">再玩一次</button>
+        </div>
+    </div>
+    
+    <!-- 音频元素 -->
+    <!-- 注意：由于CORS限制，外部音频可能无法正常加载 -->
+    <!-- 建议：下载音频文件到本地目录并修改src路径 -->
+    <audio id="bgMusic" loop volume="0.3">
+        <source src="" type="audio/mpeg">
+    </audio>
+    <audio id="shootSound" volume="0.5">
+        <source src="" type="audio/mpeg">
+    </audio>
+    <audio id="explosionSound" volume="0.7">
+        <source src="" type="audio/mpeg">
+    </audio>
+    <audio id="hitSound" volume="0.5">
+        <source src="" type="audio/mpeg">
+    </audio>
+    <audio id="gameOverSound" volume="0.7">
+        <source src="" type="audio/mpeg">
+    </audio>
+    
+    <script src="game.js"></script>
+</body>
+</html>
